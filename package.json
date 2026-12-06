@@ -1,0 +1,10 @@
+{
+  "name": "lm-gaims",
+  "version": "1.0.0",
+  "private": true,
+  "description": "L&M Gaims: the games of Lior and Maya",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" }
+}
