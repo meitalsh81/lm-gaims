@@ -1,0 +1,1 @@
+{"name": "L&M Gaims", "short_name": "L&M Gaims", "lang": "he", "dir": "rtl", "start_url": "./", "display": "standalone", "background_color": "#12122a", "theme_color": "#12122a", "icons": [{"src": "icons/portal-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "icons/portal.svg", "sizes": "any", "type": "image/svg+xml"}]}
