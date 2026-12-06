@@ -4,8 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>L&amp;M Gaims</title>
+<meta name="description" content="הארקייד של ליאור ומאיה: שלושה משחקים שבנינו בעצמנו. בוחרים משחק ומשחקים!">
+<meta property="og:title" content="L&amp;M Gaims">
+<meta property="og:description" content="הארקייד של ליאור ומאיה: שלושה משחקים שבנינו בעצמנו. בוחרים משחק ומשחקים!">
+<meta property="og:image" content="https://lm-gaims-production.up.railway.app/icons/portal-512.png">
+<meta property="og:url" content="https://lm-gaims-production.up.railway.app/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#12122a">
 <link rel="icon" type="image/svg+xml" href="icons/portal.svg">
 <link rel="apple-touch-icon" href="icons/portal-512.png">
+<meta name="apple-mobile-web-app-title" content="L&amp;M Gaims">
+<meta name="apple-mobile-web-app-capable" content="yes">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,7 +53,8 @@ h2 img{width:40px;height:40px;flex:none}
 .play{margin-top:auto;display:block;text-align:center;text-decoration:none;font-weight:800;font-size:21px;color:#12122a;background:var(--c);border-radius:14px;padding:12px;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 55%,#000)}
 .play:active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 55%,#000)}
 .play:focus-visible{outline:3px solid #fff;outline-offset:3px}
-footer{margin-top:34px;text-align:center;color:var(--muted);font-size:15px}
+.install{margin-top:30px;text-align:center}.ibtn{border:0;border-radius:999px;background:var(--gold);color:#12122a;font:800 19px Rubik,sans-serif;padding:12px 26px;cursor:pointer;box-shadow:0 5px 0 #b38a1a}.ihint{color:var(--muted);font-size:15px;margin:10px auto 0;max-width:640px}.ihint b{color:var(--ink)}
+footer{margin-top:24px;text-align:center;color:var(--muted);font-size:15px}
 footer b{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.game{transition:none}.game:hover{transform:none}}
 </style>
@@ -83,7 +95,16 @@ footer b{color:var(--ink)}
       </div>
     </article>
   </main>
+  <div class="install" id="install"><button class="ibtn" id="installBtn" hidden>📲 להתקין כאפליקציה</button><p class="ihint" id="iosHint" hidden>באייפון: לוחצים על כפתור השיתוף <b>⬆</b> בספארי, ואז על <b>"הוספה למסך הבית"</b>.</p><p class="ihint" id="otherHint">רוצים אייקון במסך הבית? בטלפון אנדרואיד: בתפריט של כרום (⋮) בוחרים <b>"הוספה למסך הבית"</b>. באייפון: בספארי לוחצים על כפתור השיתוף ואז <b>"הוספה למסך הבית"</b>.</p></div>
   <footer><b>נבנה על ידי ליאור ומאיה.</b> כל משחק שומר את ההתקדמות שלכם בדפדפן שבו שיחקתם.</footer>
 </div>
+<script>
+let dp=null;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone)document.getElementById('install').hidden=true;
+else if(ios){document.getElementById('iosHint').hidden=false;document.getElementById('otherHint').hidden=true}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;document.getElementById('installBtn').hidden=false;document.getElementById('otherHint').hidden=true});
+document.getElementById('installBtn').addEventListener('click',async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;document.getElementById('installBtn').hidden=true});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
 </body>
 </html>
